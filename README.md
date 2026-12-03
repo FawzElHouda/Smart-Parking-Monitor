@@ -30,7 +30,7 @@ Ouvrir ensuite <http://127.0.0.1:8000>. Au premier démarrage de l’analyse, Ul
 
 ## Utilisation
 
-1. Démarrer la caméra du poste serveur ou charger une vidéo.
+1. Cliquer sur **Start live YOLO camera** et autoriser l’accès caméra dans le navigateur, ou charger une vidéo.
 2. Cliquer sur **Dessiner une place**, puis tracer chaque place sur l’image.
 3. Observer les états, les compteurs et le journal qui s’actualisent pendant l’analyse.
 4. Arrêter la source avec **Arrêter**.
@@ -39,13 +39,15 @@ Pour parcourir rapidement toutes les sections de l’interface, cliquez sur **Ru
 
 Une fiche de tests avec les mesures observées et leurs limites se trouve dans [`docs/evaluation.md`](docs/evaluation.md). Elle sépare le test vidéo avec YOLO de la simulation d’interface.
 
+Le bouton caméra capture les images dans le navigateur puis les envoie au serveur local FastAPI pour l’inférence YOLO + ByteTrack. Le navigateur demande l’autorisation caméra au premier clic. Les images sont traitées en mémoire et ne sont pas enregistrées. L’adresse `127.0.0.1` est utilisée pour garder le flux sur le même ordinateur.
+
 La vidéo combinée est disponible ici : [`assets/project_demonstration.mp4`](assets/project_demonstration.mp4), et peut aussi être téléchargée depuis le dashboard via **Download full project demo**. Les vidéos et leurs sources sont décrites dans [`assets/README.md`](assets/README.md).
 
 Les zones et le seuil de détection sont enregistrés dans `config.json`. La ligne de comptage est verticale au centre par défaut ; gauche → droite correspond à une entrée. Les zones sont liées au cadrage de la caméra : si celui-ci change, redessiner les places.
 
 ## Évaluation à réaliser pour le rendu
 
-Le prototype doit être évalué sur des séquences filmées par le binôme, dont une séquence inédite réservée à la démonstration. Comparer le comptage automatique à un comptage manuel, mesurer la précision d’occupation place par place et relever la latence sur plusieurs conditions d’éclairage et d’angle. Documenter les erreurs (occlusion, véhicules partiellement visibles, changements de caméra) et le matériel utilisé. Les résultats expérimentaux ne sont pas préremplis : ils doivent provenir de vos propres vidéos.
+Le prototype doit être évalué sur des séquences filmées par le binôme, dont une séquence inédite réservée à la démonstration. Comparer le comptage automatique à un comptage manuel, mesurer la précision d’occupation place par place et relever la latence sur plusieurs conditions d’éclairage et d’angle. Documenter les erreurs (occlusion, véhicules partiellement visibles, changements de caméra) et le matériel utilisé. Les mesures de fumée documentées dans `docs/evaluation.md` ne remplacent pas cette évaluation sur vos propres vidéos.
 
 ## Arborescence
 
@@ -63,5 +65,5 @@ docs/            notes de test et d’évaluation
 
 - Le comptage par ligne est une estimation basée sur l’identifiant du tracker ; des occultations peuvent couper une trajectoire.
 - L’occupation est déterminée par le recouvrement d’une boîte véhicule avec une place. Les places et la caméra doivent rester fixes.
-- Le flux caméra est celui du poste qui héberge l’application. L’accès caméra depuis un navigateur distant demanderait une configuration WebRTC ou un flux réseau caméra.
+- La caméra doit être autorisée pour le site local dans le navigateur. L’application est conçue pour tourner sur le même ordinateur que la caméra ; l’exposition sur un autre appareil nécessite un déploiement sécurisé adapté.
 - Le modèle préentraîné n’est pas réentraîné. Le travail applicatif porte sur l’association du tracking aux places et aux événements ; l’évaluation et la robustesse restent à mesurer.
