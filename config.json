@@ -1,0 +1,12 @@
+{
+  "model": "yolo11n.pt",
+  "confidence": 0.35,
+  "slots": [],
+  "line": {
+    "x1": 0.5,
+    "y1": 0.1,
+    "x2": 0.5,
+    "y2": 0.9
+  },
+  "occupied_threshold": 0.2
+}

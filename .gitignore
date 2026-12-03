@@ -1,0 +1,10 @@
+__pycache__/
+.DS_Store
+.venv/
+*.pt
+*.mp4
+*.avi
+*.mov
+!assets/parking_dashboard_demo.mp4
+!assets/vehicle_tracking_smoke_test.mp4
+!assets/project_demonstration.mp4
