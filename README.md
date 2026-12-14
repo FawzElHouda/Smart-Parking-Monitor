@@ -39,6 +39,8 @@ Pour parcourir rapidement toutes les sections de l’interface, cliquez sur **Ru
 
 Une fiche de tests avec les mesures observées et leurs limites se trouve dans [`docs/evaluation.md`](docs/evaluation.md). Elle sépare le test vidéo avec YOLO de la simulation d’interface.
 
+Pour préparer la présentation et comprendre le parcours des images, les calculs d’occupation et les principales fonctions, consultez le [guide de présentation et de lecture du code](docs/guide_projet_et_code.md).
+
 Le bouton caméra capture les images dans le navigateur puis les envoie au serveur local FastAPI pour l’inférence YOLO + ByteTrack. Le navigateur demande l’autorisation caméra au premier clic. Les images sont traitées en mémoire et ne sont pas enregistrées. L’adresse `127.0.0.1` est utilisée pour garder le flux sur le même ordinateur.
 
 La vidéo combinée est disponible ici : [`assets/project_demonstration.mp4`](assets/project_demonstration.mp4), et peut aussi être téléchargée depuis le dashboard via **Download full project demo**. Les vidéos et leurs sources sont décrites dans [`assets/README.md`](assets/README.md).
